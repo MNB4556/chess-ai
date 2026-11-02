@@ -1,80 +1,53 @@
-# Chess Game with AI Opponent
+# Chess with an AI opponent
 
-A fully-functional chess game built with Python and Pygame, featuring an AI opponent using the Minimax algorithm.
+A chess game in Python and Pygame, with a minimax opponent.
 
-## Features
+## What works
 
-- Complete chess rule engine with all piece movements
-- AI opponent with intelligent move selection
-- Move validation and check detection
-- Move history tracking
-- Clean, intuitive user interface with proper chess piece icons
-- Piece selection with backtracking (click same piece or empty space to deselect)
-- Real-time game state updates
+- Move validation for each piece's normal moves, plus check detection.
+- Checkmate and stalemate detection. Castling, en passant and promotion are not
+  implemented.
+- A minimax opponent with alpha-beta pruning, at four difficulty levels: depth 2,
+  3, 4 and 5.
+- Move history.
+- Click a piece to see its legal moves, click a highlighted square to move, click
+  the same piece or an empty square to deselect.
 
 ## Requirements
 
-- Python 3.8 or higher
-- Pygame library
+Python 3.8 or newer and Pygame.
 
-## Installation
-
-1. Install Pygame:
 ```bash
 pip install pygame
 ```
 
-2. (Optional) Download chess piece images for better visuals:
-```bash
-python get_pieces.py
-```
-
-Note: If `get_pieces.py` downloads SVG files, you'll need to convert them to PNG. You can:
-- Use an online SVG to PNG converter
-- Install ImageMagick and convert manually
-- Or the game will use nice Unicode chess symbols as fallback
-
-## Running the Game
+## Running it
 
 ```bash
 python chess_game.py
 ```
 
-## How to Play
+## Chess piece images
 
-1. Click on a white piece to select it
-2. Valid moves will be highlighted in green
-3. Click on a highlighted square to make your move
-4. Click the same piece again or click empty space to deselect
-5. The AI (black pieces) will automatically make its move
-6. Continue playing until checkmate or stalemate
+The game falls back to Unicode symbols, so images are optional. To download them:
+
+```bash
+python get_pieces.py
+```
+
+If that fetches SVG files, convert them to PNG and drop them in `pieces/`.
 
 ## Controls
 
-- **Left Click**: Select piece / Make move / Deselect
-- **Click same piece**: Deselect current piece
-- **Click empty space**: Deselect current piece
-- **Close window**: Quit game
+- Left click: select a piece, make a move, or deselect.
+- Close the window to quit.
 
-## Project Structure
+## Files
 
-- `chess_game.py` - Main game file containing all game logic
-- `get_pieces.py` - Script to download chess piece images
-- `pieces/` - Directory for chess piece images (created automatically)
-- `README.md` - This file
+- `chess_game.py`: the board, the rules, the AI and the interface.
+- `get_pieces.py`: downloads piece images.
+- `pieces/`: where they are stored, created on first run.
 
-## Technologies Used
+## Not built yet
 
-- Python 3.8+
-- Pygame for graphics and user interface
-- Minimax Algorithm for AI decision making
-- Object-Oriented Programming principles
-
-## Future Enhancements
-
-- Improved AI with deeper search depth
-- Multiple difficulty levels
-- Move undo functionality
-- Game state persistence (save/load)
-- Sound effects and animations
-- Better chess piece graphics
+Undo, save and load, sound, and animations.
